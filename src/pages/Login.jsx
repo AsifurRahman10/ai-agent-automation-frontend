@@ -6,6 +6,7 @@ import { Loader2, ShieldCheck, Sparkles, Workflow } from 'lucide-react'
 import { signInWithPopup } from 'firebase/auth'
 import { auth, googleProvider } from '@/lib/firebase'
 import { login } from '@/features/auth'
+import useUserStore from '@/store/userStore'
 
 const chips = [
   { icon: Sparkles, label: 'Agents' },
@@ -33,16 +34,16 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const stars = useStars()
+  const setUser = useUserStore((state) => state.setUser)
 
   const handleGoogleLogin = async () => {
     setError('')
     setLoading(true)
     try {
       const result = await signInWithPopup(auth, googleProvider)
-      console.log(result)
       const token = await result.user.getIdToken()
-      const response = await login(token)
-      console.log(response)
+      const user = await login(token)
+      setUser(user?.user)
     } catch (err) {
       console.log(err)
       if (err?.code !== 'auth/popup-closed-by-user') {
