@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+/* ==========================================================================
+   NOCTURNE — dark-first design system
+   --------------------------------------------------------------------------
+   Reference mood: Echo AI (charcoal + violet light leak, glowing rim on the
+   composer) x Ombrion AI (deep space, stars, planet-horizon glow).
+
+   Rules
+   1. Surfaces are near-black ink with a cool indigo tint. Never pure black.
+   2. Light is the decoration: one light leak (top-right), one horizon glow
+      (bottom), glowing 1px rims on the focused element. No flat gradients.
+   3. Type is light and quiet. Primary line white, secondary line grey —
+      the two-tone heading is the signature.
+   4. Violet-blue (--primary) is only for glow, focus and the main action.
+   ========================================================================== */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --background: oklch(0.155 0.016 268);
+  --foreground: oklch(0.97 0.004 270);
+
+  --card: oklch(0.195 0.015 268);
+  --card-foreground: oklch(0.97 0.004 270);
+
+  --popover: oklch(0.215 0.016 268);
+  --popover-foreground: oklch(0.97 0.004 270);
+
+  /* Violet-blue light */
+  --primary: oklch(0.64 0.2 285);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.24 0.014 268);
+  --secondary-foreground: oklch(0.93 0.005 270);
+
+  --muted: oklch(0.22 0.014 268);
+  --muted-foreground: oklch(0.62 0.014 268);
+
+  --accent: oklch(0.26 0.018 270);
+  --accent-foreground: oklch(0.98 0.003 270);
+
+  --destructive: oklch(0.66 0.2 22);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: oklch(0.64 0.2 285 / 60%);
+
+  --chart-1: oklch(0.64 0.2 285);
+  --chart-2: oklch(0.7 0.14 235);
+  --chart-3: oklch(0.74 0.13 180);
+  --chart-4: oklch(0.72 0.15 330);
+  --chart-5: oklch(0.78 0.1 90);
+
+  --sidebar: oklch(0.175 0.017 268);
+  --sidebar-foreground: oklch(0.93 0.005 270);
+  --sidebar-primary: oklch(0.64 0.2 285);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.24 0.02 270);
+  --sidebar-accent-foreground: oklch(0.98 0.003 270);
+  --sidebar-border: oklch(1 0 0 / 7%);
+  --sidebar-ring: oklch(0.64 0.2 285 / 60%);
+
+  /* Light palette used by the atmosphere utilities */
+  --glow-violet: oklch(0.7 0.19 295);
+  --glow-blue: oklch(0.6 0.2 260);
+  --glow-pearl: oklch(0.93 0.05 310);
+
+  --radius: 0.875rem;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: 'Inter Tight', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-glow-violet: var(--glow-violet);
+  --color-glow-blue: var(--glow-blue);
+  --color-glow-pearl: var(--glow-pearl);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 14px);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background font-sans font-light text-foreground;
+  }
+
+  ::selection {
+    background: oklch(0.64 0.2 285 / 35%);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(1 0 0 / 14%) transparent;
+  }
+}
+
+/* ==========================================================================
+   Signature utilities
+   ========================================================================== */
+
+/* Glowing 1px rim (Echo's composer). Add to any `relative` rounded element. */
+@utility glow-border {
+  position: relative;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      135deg,
+      oklch(0.75 0.17 295 / 70%),
+      oklch(1 0 0 / 8%) 35%,
+      oklch(1 0 0 / 6%) 65%,
+      oklch(0.65 0.2 260 / 55%)
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+  }
+  box-shadow:
+    0 0 60px -20px oklch(0.64 0.2 285 / 35%),
+    inset 0 1px 0 0 oklch(1 0 0 / 5%);
+}
+
+/* Frosted dark glass panel */
+@utility surface-glass {
+  background: oklch(0.19 0.016 268 / 70%);
+  backdrop-filter: blur(24px) saturate(1.3);
+  box-shadow: 0 30px 80px -30px oklch(0 0 0 / 80%);
+}
+
+/* Two-tone heading: wrap first line normally, second in .text-fade */
+@utility text-fade {
+  color: oklch(0.62 0.014 268);
+}
+
+/* Pearl-to-violet text for one highlighted word */
+@utility text-aurora {
+  background: linear-gradient(
+    100deg,
+    oklch(0.97 0.01 300),
+    oklch(0.78 0.15 295) 60%,
+    oklch(0.7 0.17 260)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility text-balance {
+  text-wrap: balance;
+}
+
+/* ==========================================================================
+   Motion
+   ========================================================================== */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: var(--o, 0.5);
+  }
+  50% {
+    opacity: 0.08;
+  }
+}
+
+@keyframes beam-drift {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: rotate(38deg) translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: rotate(36deg) translateY(10px);
+  }
+}
+
+@keyframes horizon-pulse {
+  0%,
+  100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@utility animate-rise-in {
+  animation: rise-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@utility animate-twinkle {
+  animation: twinkle var(--d, 4s) ease-in-out infinite;
+}
+@utility animate-beam-drift {
+  animation: beam-drift 12s ease-in-out infinite;
+}
+@utility animate-horizon-pulse {
+  animation: horizon-pulse 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-rise-in,
+  .animate-twinkle,
+  .animate-beam-drift,
+  .animate-horizon-pulse {
+    animation: none !important;
+  }
+}
